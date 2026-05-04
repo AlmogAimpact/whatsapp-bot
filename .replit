@@ -1,0 +1,42 @@
+run = "python3 main.py"
+modules = ["python-3.11"]
+
+[agent]
+expertMode = true
+
+[userenv]
+
+[userenv.shared]
+MONDAY_API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJ0aWQiOjY1MzExMjQyMSwiYWFpIjoxMSwidWlkIjoxMDI5MTM3MDcsImlhZCI6IjIwMjYtMDUtMDNUMTM6Mjg6MzIuMDAwWiIsInBlciI6Im1lOndyaXRlIiwiYWN0aWQiOjIyMzQzMDAyLCJyZ24iOiJ1c2UxIn0.RnAFZl_SxOHBx2EpBoEBgEIRAo89zuDW5QCnJjLM7Jg"
+MONDAY_BOARD_ID = "18411484948"
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python3 main.py"
+waitForPort = 8080
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
